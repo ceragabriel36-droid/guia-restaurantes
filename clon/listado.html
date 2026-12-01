@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SaborYa - Catálogo filtrado de locales, tiempos de entrega y calificaciones." />
+  <title>SaborYa | Listado</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="catalog">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Inicio de SaborYa">
+        <span class="brand-logo" aria-hidden="true">SY</span>
+        <span class="brand-name">SaborYa</span>
+      </a>
+
+      <div class="location-box">
+        <label for="zone-select" class="sr-only">Zona de entrega</label>
+        <span aria-hidden="true">📍</span>
+        <select id="zone-select" aria-label="Seleccionar zona">
+          <option value="Caracas · Chacao">Caracas · Chacao</option>
+          <option value="Caracas · Altamira">Caracas · Altamira</option>
+          <option value="Caracas · Las Mercedes">Caracas · Las Mercedes</option>
+          <option value="Caracas · El Paraíso">Caracas · El Paraíso</option>
+        </select>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="./index.html">Inicio</a>
+        <a class="nav-link active" href="./listado.html">Listado</a>
+        <a class="nav-link" href="./detalle.html">Detalle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="catalog-header" aria-labelledby="catalog-title">
+      <div>
+        <h1 id="catalog-title">Catálogo de locales</h1>
+        <p id="catalog-summary">Filtra por categoría o busca un comercio disponible</p>
+      </div>
+
+      <div class="catalog-search">
+        <label for="catalog-search-input" class="sr-only">Buscar en el catálogo</label>
+        <input type="search" id="catalog-search-input" placeholder="Buscar por nombre o comida..." />
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Filtros por categoría">
+      <div class="filter-chips" id="filter-chips"></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="sr-only">Resultados del catálogo</h2>
+      <div class="stores-grid" id="catalog-stores"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>SaborYa</strong> · Recreación académica con HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>
