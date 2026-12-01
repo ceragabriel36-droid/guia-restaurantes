@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SaborYa - Detalle del local, menú y selección rápida de productos." />
+  <title>SaborYa | Detalle del local</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="detail">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Inicio de SaborYa">
+        <span class="brand-logo" aria-hidden="true">SY</span>
+        <span class="brand-name">SaborYa</span>
+      </a>
+
+      <div class="location-box">
+        <label for="zone-select" class="sr-only">Zona de entrega</label>
+        <span aria-hidden="true">📍</span>
+        <select id="zone-select" aria-label="Seleccionar zona">
+          <option value="Caracas · Chacao">Caracas · Chacao</option>
+          <option value="Caracas · Altamira">Caracas · Altamira</option>
+          <option value="Caracas · Las Mercedes">Caracas · Las Mercedes</option>
+          <option value="Caracas · El Paraíso">Caracas · El Paraíso</option>
+        </select>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="./index.html">Inicio</a>
+        <a class="nav-link" href="./listado.html">Listado</a>
+        <a class="nav-link active" href="./detalle.html">Detalle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <a class="back-link" href="./listado.html">← Volver al listado</a>
+
+    <section class="store-banner" id="store-banner" aria-labelledby="store-detail-name">
+      <!-- Se llena dinámicamente con main.js -->
+    </section>
+
+    <div class="detail-layout">
+      <section class="menu-section" aria-labelledby="menu-heading">
+        <h2 id="menu-heading">Menú y productos disponibles</h2>
+        <div class="menu-list" id="menu-list"></div>
+      </section>
+
+      <aside class="order-summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Tu selección rápida</h2>
+        <p class="summary-note">Vista previa del pedido (sin inicio de sesión ni proceso de pago).</p>
+        <ul class="selected-items" id="selected-items">
+          <li class="empty-msg">Aún no has agregado productos.</li>
+        </ul>
+        <div class="summary-total">
+          <span>Total estimado:</span>
+          <strong id="total-price">$0.00</strong>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-clear-list">Limpiar selección</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>SaborYa</strong> · Recreación académica con HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>
