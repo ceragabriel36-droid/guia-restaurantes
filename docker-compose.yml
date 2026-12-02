@@ -1,5 +1,4 @@
 # Docker Compose describe los servicios del proyecto. Comandos más usados:
-#
 #   docker compose up -d                       levanta solo PostgreSQL (lo normal al programar)
 #   docker compose --profile tools up -d       PostgreSQL + Adminer (ver la base en http://localhost:8080)
 #   docker compose --profile full up --build   PostgreSQL + la aplicación completa (http://localhost:3000)
@@ -10,7 +9,7 @@
 #
 # El tutorial completo está en el repositorio del curso: tutoriales/04-docker.md
 
-name: mi-producto
+name: guia-restaurantes
 
 services:
   db:

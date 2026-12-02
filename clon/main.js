@@ -126,20 +126,19 @@ function initZoneSelector() {
 function createStoreCard(store) {
   const article = document.createElement("article");
   article.className = "store-card";
-  article.innerHTML = `
-    <div>
-      <div class="store-top">
-        <span class="store-tag">${store.category}</span>
-        <span class="store-rating">★ ${store.rating}</span>
-      </div>
-      <h3 class="store-name">${store.name}</h3>
-      <p class="store-desc">${store.description}</p>
-    </div>
-    <div class="store-meta">
-      <span>⏱ ${store.eta}</span>
-      <span>🛵 Envío ${store.delivery}</span>
-    </div>
-  `;
+  article.innerHTML =
+    "<div>" +
+    '<div class="store-top">' +
+    '<span class="store-tag">' + store.category + "</span>" +
+    '<span class="store-rating">★ ' + store.rating + "</span>" +
+    "</div>" +
+    '<h3 class="store-name">' + store.name + "</h3>" +
+    '<p class="store-desc">' + store.description + "</p>" +
+    "</div>" +
+    '<div class="store-meta">' +
+    "<span>⏱ " + store.eta + "</span>" +
+    "<span>🛵 Envío " + store.delivery + "</span>" +
+    "</div>";
   article.style.cursor = "pointer";
   article.addEventListener("click", () => openStoreDetail(store.id));
   return article;
@@ -154,10 +153,9 @@ function renderHomeCategories() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "category-card";
-    btn.innerHTML = `
-      <span class="category-icon" aria-hidden="true">${cat.icon}</span>
-      <span>${cat.name}</span>
-    `;
+    btn.innerHTML =
+      '<span class="category-icon" aria-hidden="true">' + cat.icon + "</span>" +
+      "<span>" + cat.name + "</span>";
     btn.addEventListener("click", () => goToCatalog({ category: cat.id, search: "" }));
     grid.appendChild(btn);
   });
@@ -208,8 +206,8 @@ function renderCatalog() {
 
   allCategories.forEach((catName) => {
     const chip = document.createElement("button");
+    chip.className = "chip-btn " + (activeCategory === catName ? "active" : "");
     chip.type = "button";
-    chip.className = chip-btn ${activeCategory === catName ? "active" : ""};
     chip.textContent = catName;
     chip.addEventListener("click", () => {
       activeCategory = catName;
@@ -232,16 +230,12 @@ function renderCatalog() {
   });
 
   if (summaryEl) {
-    summaryEl.textContent = ${filtered.length} local(es) encontrado(s) · Zona activa: ${zone};
+    summaryEl.textContent = filtered.length + " local(es) encontrado(s) · Zona activa: " + zone;
   }
 
   storesContainer.innerHTML = "";
   if (filtered.length === 0) {
-    storesContainer.innerHTML = `
-      <div class="empty-state">
-        <p>No encontramos locales con ese filtro en este momento.</p>
-      </div>
-    `;
+    storesContainer.innerHTML = '<div class="empty-state"><p>No encontramos locales con ese filtro en este momento.</p></div>';
     return;
   }
 
@@ -281,7 +275,7 @@ function renderCartSummary() {
   listEl.innerHTML = "";
 
   if (cart.length === 0) {
-    listEl.innerHTML = <li class="empty-msg">Aún no has agregado productos.</li>;
+    listEl.innerHTML = '<li class="empty-msg">A\u00fan no has agregado productos.</li>';
     totalEl.textContent = "$0.00";
     return;
   }
@@ -290,14 +284,11 @@ function renderCartSummary() {
   cart.forEach((item) => {
     total += item.price * item.qty;
     const li = document.createElement("li");
-    li.innerHTML = `
-      <span>${item.qty}x ${item.name}</span>
-      <strong>$${(item.price * item.qty).toFixed(2)}</strong>
-    `;
+    li.innerHTML = "<span>" + item.qty + "x " + item.name + "</span><strong>$" + (item.price * item.qty).toFixed(2) + "</strong>";
     listEl.appendChild(li);
   });
 
-  totalEl.textContent = $${total.toFixed(2)};
+  totalEl.textContent = "$" + total.toFixed(2);
 }
 
 function initDetailPage() {
@@ -308,31 +299,29 @@ function initDetailPage() {
 
   const store = getSelectedStore();
 
-  banner.innerHTML = `
-    <span class="store-tag">${store.category}</span>
-    <h1 id="store-detail-name">${store.name}</h1>
-    <p>${store.description}</p>
-    <div class="store-meta">
-      <span>★ ${store.rating}</span>
-      <span>⏱ ${store.eta}</span>
-      <span>🛵 Envío ${store.delivery}</span>
-    </div>
-  `;
+  banner.innerHTML =
+    '<span class="store-tag">' + store.category + "</span>" +
+    '<h1 id="store-detail-name">' + store.name + "</h1>" +
+    "<p>" + store.description + "</p>" +
+    '<div class="store-meta">' +
+    "<span>★ " + store.rating + "</span>" +
+    "<span>⏱ " + store.eta + "</span>" +
+    "<span>🛵 Envío " + store.delivery + "</span>" +
+    "</div>";
 
   menuList.innerHTML = "";
   store.menu.forEach((dish) => {
     const row = document.createElement("div");
     row.className = "menu-item";
-    row.innerHTML = `
-      <div>
-        <h3>${dish.name}</h3>
-        <p>${dish.desc}</p>
-      </div>
-      <div class="menu-item-right">
-        <span class="menu-price">$${dish.price.toFixed(2)}</span>
-        <button type="button" class="btn-add">Agregar</button>
-      </div>
-    `;
+    row.innerHTML =
+      "<div>" +
+      "<h3>" + dish.name + "</h3>" +
+      "<p>" + dish.desc + "</p>" +
+      "</div>" +
+      '<div class="menu-item-right">' +
+      '<span class="menu-price">$' + dish.price.toFixed(2) + "</span>" +
+      '<button type="button" class="btn-add">Agregar</button>' +
+      "</div>";
 
     row.querySelector(".btn-add").addEventListener("click", () => {
       const cart = getCart();
@@ -365,4 +354,4 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "home") initHomePage();
   if (page === "catalog") initCatalogPage();
   if (page === "detail") initDetailPage();
-});// Interacciones de tu recreación (JavaScript puro)
+}); // Interacciones de tu recreación (JavaScript puro)
