@@ -3,7 +3,7 @@
 ## Modelo Entidad-Relación (H10.1)
 
 - *5 tablas:* CATEGORIES, RESTAURANTS, PRODUCTS, ORDERS y ORDER_ITEMS.
-- *Relación muchos a muchos (N:M):* Entre ORDERS y PRODUCTS a través de la tabla intermedia ORDER_ITEMS.
+- *Relación muchos a muchos (N:M):* Entre ORDERS y PRODUCTS a través de ORDER_ITEMS.
 
 ```mermaid
 erDiagram
@@ -50,4 +50,4 @@ erDiagram
     int quantity
     decimal unit_price
   }
-```
+
