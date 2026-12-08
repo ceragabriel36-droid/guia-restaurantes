@@ -1,10 +1,22 @@
 ﻿export interface Restaurant {
-  id: string;
+  id: number;
   name: string;
-  category: string;
-  rating?: string;
-  eta?: string;
-  delivery?: string;
-  zones?: string[];
-  description?: string;
+  address: string;
+  phone: string;
+  is_active: boolean;
+  created_at?: string;
+}
+
+export interface CreateRestaurantInput {
+  name: string;
+  address: string;
+  phone: string;
+  is_active?: boolean;
+}
+
+export interface UpdateRestaurantInput {
+  name?: string;
+  address?: string;
+  phone?: string;
+  is_active?: boolean;
 }
