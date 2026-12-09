@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   CreateProductInput,
   Product,
   SqlExecutor,
@@ -54,7 +54,7 @@ export class ProductsRepository {
       values.push(input.category_id);
     }
     if (input.restaurant_id !== undefined) {
-      fields.push(restaurant_id = $${idx++});
+      fields.push(``restaurant_id = $${idx++}``);
       values.push(input.restaurant_id);
     }
     if (input.name !== undefined) {

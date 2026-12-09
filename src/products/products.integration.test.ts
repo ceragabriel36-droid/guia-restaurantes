@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { Product, QueryResultLike, SqlExecutor } from './product.model.js';
 import { handleProductsRequest } from './products.routes.js';
 
@@ -79,7 +79,7 @@ function createInMemorySqlExecutor(): SqlExecutor {
   };
 }
 
-describe('Integración API REST /products (H5.1)', () => {
+describe('Integraci�n API REST /products (H5.1)', () => {
   it('crea, lista, consulta por id, edita y borra un producto', async () => {
     const db = createInMemorySqlExecutor();
 
@@ -107,14 +107,14 @@ describe('Integración API REST /products (H5.1)', () => {
 
     const detailRes = await handleProductsRequest(db, {
       method: 'GET',
-      path: /products/${created.id},
+      path: ``/products/${created.id}``,
     });
     expect(detailRes.status).toBe(200);
     expect((detailRes.data as Product).price).toBe(5.5);
 
     const patchRes = await handleProductsRequest(db, {
       method: 'PATCH',
-      path: /products/${created.id},
+      path: ``/products/${created.id}``,
       body: { price: 6.25, is_available: false },
     });
     expect(patchRes.status).toBe(200);
@@ -123,18 +123,18 @@ describe('Integración API REST /products (H5.1)', () => {
 
     const deleteRes = await handleProductsRequest(db, {
       method: 'DELETE',
-      path: /products/${created.id},
+      path: ``/products/${created.id}``,
     });
     expect(deleteRes.status).toBe(200);
 
     const notFoundRes = await handleProductsRequest(db, {
       method: 'GET',
-      path: /products/${created.id},
+      path: ``/products/${created.id}``,
     });
     expect(notFoundRes.status).toBe(404);
   });
 
-  it('rechaza payloads inválidos con 400', async () => {
+  it('rechaza payloads inv�lidos con 400', async () => {
     const db = createInMemorySqlExecutor();
 
     const badRes = await handleProductsRequest(db, {
