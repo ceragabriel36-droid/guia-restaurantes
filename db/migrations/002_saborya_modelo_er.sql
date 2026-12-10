@@ -1,4 +1,4 @@
-﻿-- Migración 002: Modelo Entidad-Relación de SaborYa (H10.2)
+-- Migracion 002: Modelo Entidad-Relacion de SaborYa (H10.2)
 
 CREATE TABLE IF NOT EXISTS categories (
   id SERIAL PRIMARY KEY,
