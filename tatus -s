@@ -1,0 +1,285 @@
+[1mdiff --git a/src/products/products.integration.test.ts b/src/products/products.integration.test.ts[m
+[1mindex 2f02be4..f07512e 100644[m
+[1m--- a/src/products/products.integration.test.ts[m
+[1m+++ b/src/products/products.integration.test.ts[m
+[36m@@ -3,145 +3,145 @@[m [mimport type { Product, QueryResultLike, SqlExecutor } from './product.model.js';[m
+ import { handleProductsRequest } from './products.routes.js';[m
+ [m
+ function createInMemorySqlExecutor(): SqlExecutor {[m
+[31m-  let nextId = 1;[m
+[31m-  const rows: Product[] = [];[m
+[31m-[m
+[31m-  return {[m
+[31m-    async query<T = Record<string, unknown>>([m
+[31m-      sql: string,[m
+[31m-      params: unknown[] = [][m
+[31m-    ): Promise<QueryResultLike<T>> {[m
+[31m-      const normalized = sql.replace(/\s+/g, ' ').trim().toUpperCase();[m
+[31m-[m
+[31m-      if (normalized.startsWith('SELECT ID, CATEGORY_ID')) {[m
+[31m-        return { rows: [...rows] as unknown as T[], rowCount: rows.length };[m
+[31m-      }[m
+[31m-[m
+[31m-      if (normalized.startsWith('SELECT ID, CATEGORY_ID') && normalized.includes('WHERE ID = $1')) {[m
+[31m-        const id = Number(params[0]);[m
+[31m-        const found = rows.filter((r) => r.id === id);[m
+[31m-        return { rows: found as unknown as T[], rowCount: found.length };[m
+[31m-      }[m
+[31m-[m
+[31m-      if (normalized.startsWith('INSERT INTO PRODUCTS')) {[m
+[31m-        const created: Product = {[m
+[31m-          id: nextId++,[m
+[31m-          category_id: Number(params[0]),[m
+[31m-          restaurant_id: Number(params[1]),[m
+[31m-          name: String(params[2]),[m
+[31m-          price: Number(params[3]),[m
+[31m-          is_available: Boolean(params[4]),[m
+[31m-          created_at: new Date().toISOString(),[m
+[31m-        };[m
+[31m-        rows.push(created);[m
+[31m-        return { rows: [created] as unknown as T[], rowCount: 1 };[m
+[31m-      }[m
+[31m-[m
+[31m-      if (normalized.startsWith('UPDATE PRODUCTS')) {[m
+[31m-        const id = Number(params[params.length - 1]);[m
+[31m-        const idx = rows.findIndex((r) => r.id === id);[m
+[31m-        if (idx === -1) {[m
+[31m-          return { rows: [] as unknown as T[], rowCount: 0 };[m
+[31m-        }[m
+[31m-        const current = { ...rows[idx] };[m
+[31m-        const setClause = sql.split(/SET/i)[1].split(/WHERE/i)[0];[m
+[31m-        const assignments = setClause.split(',').map((s) => s.trim());[m
+[31m-[m
+[31m-        for (const assign of assignments) {[m
+[31m-          const [colRaw, placeholder] = assign.split('=').map((s) => s.trim());[m
+[31m-          const col = colRaw.toLowerCase();[m
+[31m-          const paramIndex = Number(placeholder.replace('$', '')) - 1;[m
+[31m-          const val = params[paramIndex];[m
+[31m-[m
+[31m-          if (col === 'category_id') current.category_id = Number(val);[m
+[31m-          if (col === 'restaurant_id') current.restaurant_id = Number(val);[m
+[31m-          if (col === 'name') current.name = String(val);[m
+[31m-          if (col === 'price') current.price = Number(val);[m
+[31m-          if (col === 'is_available') current.is_available = Boolean(val);[m
+[31m-        }[m
+[31m-[m
+[31m-        rows[idx] = current;[m
+[31m-        return { rows: [current] as unknown as T[], rowCount: 1 };[m
+[31m-      }[m
+[31m-[m
+[31m-      if (normalized.startsWith('DELETE FROM PRODUCTS')) {[m
+[31m-        const id = Number(params[0]);[m
+[31m-        const idx = rows.findIndex((r) => r.id === id);[m
+[31m-        if (idx === -1) {[m
+[31m-          return { rows: [] as unknown as T[], rowCount: 0 };[m
+[31m-        }[m
+[31m-        const [removed] = rows.splice(idx, 1);[m
+[31m-        return { rows: [{ id: removed.id }] as unknown as T[], rowCount: 1 };[m
+[31m-      }[m
+[31m-[m
+[31m-      return { rows: [] as unknown as T[], rowCount: 0 };[m
+[31m-    },[m
+[31m-  };[m
+[32m+[m[32m    let nextId = 1;[m
+[32m+[m[32m    const rows: Product[] = [];[m
+[32m+[m
+[32m+[m[32m    return {[m
+[32m+[m[32m        async query<T = Record<string, unknown>>([m
+[32m+[m[32m            sql: string,[m
+[32m+[m[32m            params: unknown[] = [][m
+[32m+[m[32m        ): Promise<QueryResultLike<T>> {[m
+[32m+[m[32m            const normalized = sql.replace(/\s+/g, ' ').trim().toUpperCase();[m
+[32m+[m
+[32m+[m[32m            if (normalized.startsWith('SELECT ID, CATEGORY_ID')) {[m
+[32m+[m[32m                return { rows: [...rows] as unknown as T[], rowCount: rows.length };[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m            if (normalized.startsWith('SELECT ID, CATEGORY_ID') && normalized.includes('WHERE ID = $1')) {[m
+[32m+[m[32m                const id = Number(params[0]);[m
+[32m+[m[32m                const found = rows.filter((r) => r.id === id);[m
+[32m+[m[32m                return { rows: found as unknown as T[], rowCount: found.length };[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m            if (normalized.startsWith('INSERT INTO PRODUCTS')) {[m
+[32m+[m[32m                const created: Product = {[m
+[32m+[m[32m                    id: nextId++,[m
+[32m+[m[32m                    category_id: Number(params[0]),[m
+[32m+[m[32m                    restaurant_id: Number(params[1]),[m
+[32m+[m[32m                    name: String(params[2]),[m
+[32m+[m[32m                    price: Number(params[3]),[m
+[32m+[m[32m                    is_available: Boolean(params[4]),[m
+[32m+[m[32m                    created_at: new Date().toISOString(),[m
+[32m+[m[32m                };[m
+[32m+[m[32m                rows.push(created);[m
+[32m+[m[32m                return { rows: [created] as unknown as T[], rowCount: 1 };[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m            if (normalized.startsWith('UPDATE PRODUCTS')) {[m
+[32m+[m[32m                const id = Number(params[params.length - 1]);[m
+[32m+[m[32m                const idx = rows.findIndex((r) => r.id === id);[m
+[32m+[m[32m                if (idx === -1) {[m
+[32m+[m[32m                    return { rows: [] as unknown as T[], rowCount: 0 };[m
+[32m+[m[32m                }[m
+[32m+[m[32m                const current = { ...rows[idx] };[m
+[32m+[m[32m                const setClause = sql.split(/SET/i)[1].split(/WHERE/i)[0];[m
+[32m+[m[32m                const assignments = setClause.split(',').map((s) => s.trim());[m
+[32m+[m
+[32m+[m[32m                for (const assign of assignments) {[m
+[32m+[m[32m                    const [colRaw, placeholder] = assign.split('=').map((s) => s.trim());[m
+[32m+[m[32m                    const col = colRaw.toLowerCase();[m
+[32m+[m[32m                    const paramIndex = Number(placeholder.replace('$', '')) - 1;[m
+[32m+[m[32m                    const val = params[paramIndex];[m
+[32m+[m
+[32m+[m[32m                    if (col === 'category_id') current.category_id = Number(val);[m
+[32m+[m[32m                    if (col === 'restaurant_id') current.restaurant_id = Number(val);[m
+[32m+[m[32m                    if (col === 'name') current.name = String(val);[m
+[32m+[m[32m                    if (col === 'price') current.price = Number(val);[m
+[32m+[m[32m                    if (col === 'is_available') current.is_available = Boolean(val);[m
+[32m+[m[32m                }[m
+[32m+[m
+[32m+[m[32m                rows[idx] = current;[m
+[32m+[m[32m                return { rows: [current] as unknown as T[], rowCount: 1 };[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m            if (normalized.startsWith('DELETE FROM PRODUCTS')) {[m
+[32m+[m[32m                const id = Number(params[0]);[m
+[32m+[m[32m                const idx = rows.findIndex((r) => r.id === id);[m
+[32m+[m[32m                if (idx === -1) {[m
+[32m+[m[32m                    return { rows: [] as unknown as T[], rowCount: 0 };[m
+[32m+[m[32m                }[m
+[32m+[m[32m                const [removed] = rows.splice(idx, 1);[m
+[32m+[m[32m                return { rows: [{ id: removed.id }] as unknown as T[], rowCount: 1 };[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m            return { rows: [] as unknown as T[], rowCount: 0 };[m
+[32m+[m[32m        },[m
+[32m+[m[32m    };[m
+ }[m
+ [m
+[31m-describe('Integración API REST /products (H5.1)', () => {[m
+[31m-  it('crea, lista, consulta por id, edita y borra un producto', async () => {[m
+[31m-    const db = createInMemorySqlExecutor();[m
+[31m-[m
+[31m-    const createdRes = await handleProductsRequest(db, {[m
+[31m-      method: 'POST',[m
+[31m-      path: '/products',[m
+[31m-      body: {[m
+[31m-        category_id: 1,[m
+[31m-        restaurant_id: 2,[m
+[31m-        name: 'Arepa Reina Pepiada',[m
+[31m-        price: 5.5,[m
+[31m-      },[m
+[32m+[m[32mdescribe('Integraciï¿½n API REST /products (H5.1)', () => {[m
+[32m+[m[32m    it('crea, lista, consulta por id, edita y borra un producto', async () => {[m
+[32m+[m[32m        const db = createInMemorySqlExecutor();[m
+[32m+[m
+[32m+[m[32m        const createdRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'POST',[m
+[32m+[m[32m            path: '/products',[m
+[32m+[m[32m            body: {[m
+[32m+[m[32m                category_id: 1,[m
+[32m+[m[32m                restaurant_id: 2,[m
+[32m+[m[32m                name: 'Arepa Reina Pepiada',[m
+[32m+[m[32m                price: 5.5,[m
+[32m+[m[32m            },[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(createdRes.status).toBe(201);[m
+[32m+[m[32m        const created = createdRes.data as Product;[m
+[32m+[m[32m        expect(created.id).toBe(1);[m
+[32m+[m[32m        expect(created.name).toBe('Arepa Reina Pepiada');[m
+[32m+[m
+[32m+[m[32m        const listRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'GET',[m
+[32m+[m[32m            path: '/products',[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(listRes.status).toBe(200);[m
+[32m+[m[32m        expect((listRes.data as Product[]).length).toBe(1);[m
+[32m+[m
+[32m+[m[32m        const detailRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'GET',[m
+[32m+[m[32m            path: `/products/${created.id}`,[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(detailRes.status).toBe(200);[m
+[32m+[m[32m        expect((detailRes.data as Product).price).toBe(5.5);[m
+[32m+[m
+[32m+[m[32m        const patchRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'PATCH',[m
+[32m+[m[32m            path: `/products/${created.id}`,[m
+[32m+[m[32m            body: { price: 6.25, is_available: false },[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(patchRes.status).toBe(200);[m
+[32m+[m[32m        expect((patchRes.data as Product).price).toBe(6.25);[m
+[32m+[m[32m        expect((patchRes.data as Product).is_available).toBe(false);[m
+[32m+[m
+[32m+[m[32m        const deleteRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'DELETE',[m
+[32m+[m[32m            path: `/products/${created.id}`,[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(deleteRes.status).toBe(200);[m
+[32m+[m
+[32m+[m[32m        const notFoundRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'GET',[m
+[32m+[m[32m            path: `/products/${created.id}`,[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(notFoundRes.status).toBe(404);[m
+     });[m
+[31m-    expect(createdRes.status).toBe(201);[m
+[31m-    const created = createdRes.data as Product;[m
+[31m-    expect(created.id).toBe(1);[m
+[31m-    expect(created.name).toBe('Arepa Reina Pepiada');[m
+[31m-[m
+[31m-    const listRes = await handleProductsRequest(db, {[m
+[31m-      method: 'GET',[m
+[31m-      path: '/products',[m
+[31m-    });[m
+[31m-    expect(listRes.status).toBe(200);[m
+[31m-    expect((listRes.data as Product[]).length).toBe(1);[m
+[31m-[m
+[31m-    const detailRes = await handleProductsRequest(db, {[m
+[31m-      method: 'GET',[m
+[31m-      path: ``/products/${created.id}``,[m
+[31m-    });[m
+[31m-    expect(detailRes.status).toBe(200);[m
+[31m-    expect((detailRes.data as Product).price).toBe(5.5);[m
+[31m-[m
+[31m-    const patchRes = await handleProductsRequest(db, {[m
+[31m-      method: 'PATCH',[m
+[31m-      path: ``/products/${created.id}``,[m
+[31m-      body: { price: 6.25, is_available: false },[m
+[31m-    });[m
+[31m-    expect(patchRes.status).toBe(200);[m
+[31m-    expect((patchRes.data as Product).price).toBe(6.25);[m
+[31m-    expect((patchRes.data as Product).is_available).toBe(false);[m
+[31m-[m
+[31m-    const deleteRes = await handleProductsRequest(db, {[m
+[31m-      method: 'DELETE',[m
+[31m-      path: ``/products/${created.id}``,[m
+[31m-    });[m
+[31m-    expect(deleteRes.status).toBe(200);[m
+[31m-[m
+[31m-    const notFoundRes = await handleProductsRequest(db, {[m
+[31m-      method: 'GET',[m
+[31m-      path: ``/products/${created.id}``,[m
+[31m-    });[m
+[31m-    expect(notFoundRes.status).toBe(404);[m
+[31m-  });[m
+ [m
+[31m-  it('rechaza payloads inválidos con 400', async () => {[m
+[31m-    const db = createInMemorySqlExecutor();[m
+[32m+[m[32m    it('rechaza payloads invï¿½lidos con 400', async () => {[m
+[32m+[m[32m        const db = createInMemorySqlExecutor();[m
+ [m
+[31m-    const badRes = await handleProductsRequest(db, {[m
+[31m-      method: 'POST',[m
+[31m-      path: '/products',[m
+[31m-      body: { category_id: 1, restaurant_id: 1, name: '', price: -2 },[m
+[32m+[m[32m        const badRes = await handleProductsRequest(db, {[m
+[32m+[m[32m            method: 'POST',[m
+[32m+[m[32m            path: '/products',[m
+[32m+[m[32m            body: { category_id: 1, restaurant_id: 1, name: '', price: -2 },[m
+[32m+[m[32m        });[m
+[32m+[m[32m        expect(badRes.status).toBe(400);[m
+     });[m
+[31m-    expect(badRes.status).toBe(400);[m
+[31m-  });[m
+ });[m

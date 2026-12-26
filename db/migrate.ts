@@ -29,7 +29,7 @@ export async function migrate(databaseUrl: string, { reset = false } = {}): Prom
 
     for (const file of files) {
       if (done.has(file)) continue;
-      const sql = await readFile(path.join(migrationsDir, file), 'utf8');
+      const sql = (await readFile(path.join(migrationsDir, file), 'utf8')).replace(/^\uFEFF/, '');
       // Cada migración corre dentro de una transacción: o se aplica completa o no se aplica.
       await client.query('BEGIN');
       try {
